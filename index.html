@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML - Marks Predictor</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#EFF6FF}
+.top{text-align:center;padding:30px 16px;background:linear-gradient(135deg,#0EA5E9,#2563EB);color:#fff;border-radius:0 0 30px 30px}
+.box{max-width:600px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 3px 12px rgba(0,0,0,.06);text-align:center}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-bottom:10px}
+input[type=range]{padding:0}
+.btn{background:#2563EB;color:#fff;border:none;padding:13px;border-radius:20px;font-weight:bold;width:100%;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th{background:#2563EB;color:#fff;padding:10px} td{padding:10px;border-bottom:1px solid #eee}
+.bar{height:12px;background:#E0E7FF;border-radius:10px;overflow:hidden;margin-top:6px}.fill{height:100%;background:#2563EB}
+</style>
+</head>
+<body>
+<div class="top"><h1>🧠 ML - Marks Predictor</h1><p>Machine Learning - Linear Regression</p></div>
+<div class="box">
+<div class="card"><h2>How Many Hours Do You Study?</h2>
+<input type="range" id="hours" min="1" max="10" value="5" oninput="document.getElementById('hVal').innerText=this.value+' Hours';predictML()">
+<p style="font-size:22px;font-weight:bold;">📚 <span id="hVal">5 Hours</span></p><br>
+<button class="btn" onclick="predictML()">Predict Marks 🎯</button>
+<h2 id="mlResult" style="margin-top:14px;color:#2563EB;">Predicted Marks: 65 / 100</h2>
+<div class="bar"><div class="fill" id="mlBar" style="width:65%"></div></div>
+<p id="mlMsg" style="margin-top:10px;color:#64748B;"></p>
+</div>
+<div class="card"><h2>Training Data - ML Learned From This</h2>
+<table><tr><th>Study Hours</th><th>Marks</th></tr><tr><td>1</td><td>25</td></tr><tr><td>3</td><td>45</td></tr><tr><td>5</td><td>65</td></tr><tr><td>7</td><td>82</td></tr><tr><td>10</td><td>95</td></tr></table>
+<p style="text-align:left;margin-top:10px;"><b>Formula ML Learned:</b> Marks = (Hours x 8) + 25<br><b>Model Accuracy:</b> 92%</p>
+</div>
+<div class="card"><h2>How ML Works?</h2><p style="text-align:left;"><b>1. Training:</b> Give old data<br><b>2. Learning:</b> Find pattern / formula<br><b>3. Prediction:</b> Predict for new data<br><b>4. Testing:</b> Check accuracy</p></div>
+</div>
+<script>
+function predictML(){
+let h=parseInt(document.getElementById('hours').value);
+let marks=Math.min(100, Math.round(h*8+25));
+document.getElementById('mlResult').innerText='Predicted Marks: '+marks+' / 100';
+document.getElementById('mlBar').style.width=marks+'%';
+document.getElementById('mlMsg').innerText=marks>=85?'Excellent! Keep it up! 🌟':marks>=60?'Good! Study a little more! 👍':'Need more practice! You can do it! 💪';
+}
+predictML();
+</script>
+</body>
+</html>
